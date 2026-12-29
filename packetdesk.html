@@ -12,9 +12,14 @@
 </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PacketDesk — Windows Network Diagnostic Utility</title>
-  <meta name="description" content="PacketDesk is a Windows network diagnostic utility for monitoring connectivity, latency, route behavior, and packet loss. Run traceroutes, monitor latency, and track route hops over time." />
-  
+  <title>PacketDesk: Free Network Diagnostic App for Windows</title>
+  <meta name="description" content="Free Windows app that monitors latency and packet loss on every hop of a route, with 13 built-in tools for DNS, WHOIS, ports, TLS certificates, bandwidth and more." />
+  <link rel="canonical" href="https://dispatchdataworks.com/packetdesk.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PacketDesk: Free Network Diagnostic App for Windows" />
+  <meta property="og:description" content="Free Windows app that monitors latency and packet loss on every hop of a route, with 13 built-in tools for DNS, WHOIS, ports, TLS certificates, bandwidth and more." />
+  <meta property="og:url" content="https://dispatchdataworks.com/packetdesk.html" />
+  <meta property="og:image" content="https://dispatchdataworks.com/packetdesk_logo.png" />
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="logo_mark.png">
 
@@ -449,10 +454,6 @@
       font-size:12px; color:var(--muted);
     }
 
-    /* Reveal animation */
-    .reveal{opacity:0; transform: translateY(12px); transition: opacity .55s ease, transform .55s ease}
-    .reveal.in{opacity:1; transform: translateY(0)}
-
     /* Responsive */
     @media (max-width: 980px){
       .heroGrid{grid-template-columns:1fr; }
@@ -469,6 +470,37 @@
     }
     @media (max-width: 520px){
       .hero{padding-top:54px}
+    }
+    /* PacketDesk page */
+    html{scroll-padding-top:86px}
+    .btn.big{padding:15px 20px; font-size:15px}
+    .btn:focus-visible, a:focus-visible, .hamburger:focus-visible{outline:2px solid var(--accent1); outline-offset:3px}
+    .pdLogo{max-width:150px; border-radius:18px; margin-bottom:20px}
+    .pdHero{max-width:760px}
+    .pdHero h1{font-size:clamp(30px, 4.4vw, 50px); text-wrap:balance}
+    .pdHero .lead{max-width:64ch}
+    .fine{color:var(--muted)}
+    .pdHead{margin-bottom:22px}
+    .pdHead h2, .pdCta h2{margin:0; font-size:clamp(23px, 2.6vw, 32px); line-height:1.2; letter-spacing:-.3px}
+    .pdHead p{margin:8px 0 0; color:var(--muted); font-size:15px; max-width:68ch}
+    main .tile{min-height:0}
+    main .tile h3, main .panel h3{font-size:17px; font-weight:800}
+    main .tile p, main .panel p{font-size:15px}
+    main .panel p:last-child{margin-bottom:0}
+    .shot{margin:36px 0 0}
+    .shot img{width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.14); box-shadow:var(--shadow)}
+    .shot figcaption{margin-top:12px; font-size:13px; color:var(--muted)}
+    .toolGroups{columns:2; column-gap:16px}
+    .toolGroups .panel{break-inside:avoid; margin-bottom:16px}
+    .tools{margin:0}
+    .tools dt{font-weight:700; font-size:15px; margin-top:14px}
+    .tools dd{margin:2px 0 0; color:var(--muted); font-size:15px}
+    .note{margin:22px 0 0; color:var(--muted); font-size:15px; max-width:76ch}
+    .pdCta .heroActions{margin-bottom:0}
+    @media (max-width: 980px){ .toolGroups{columns:1} }
+    @media (max-width: 520px){
+      main .section.tight{padding:40px 0}
+      main .heroActions .btn{width:100%; text-align:center}
     }
   </style>
 </head>
@@ -523,217 +555,184 @@
     <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <div class="heroGrid">
-          <div class="reveal">
-            <img src="packetdesk_logo.png" alt="PacketDesk Logo" style="max-width:200px;width:100%;height:auto;margin:0 0 20px 0;display:block;object-fit:contain;">
-            <h1>Monitor your network. Identify problems. Troubleshoot faster.</h1>
+        <div class="pdHero">
+          <div>
+            <img src="packetdesk_logo.png" alt="PacketDesk" class="pdLogo">
+            <h1>See where your connection slows down</h1>
             <p class="lead">
-              PacketDesk is a Windows network diagnostic utility for monitoring connectivity, latency, route behavior, and packet loss. Enter a hostname or IP address, start a test, and PacketDesk will run a traceroute, monitor the destination, and track each route hop over time.
+              PacketDesk is a free network diagnostic app for Windows. It pings every hop between you and a website, server, or IP address, charts latency and packet loss as it goes, and puts 13 everyday network tools in the same window.
             </p>
-
             <div class="heroActions">
-              <a class="btn primary" href="PacketDesk.exe" download="PacketDesk.exe">Download for Windows</a>
-              <a href="https://apps.microsoft.com/detail/9plgt1w3vbj1?referrer=appbadge&mode=full" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:6px">
-                <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get from Microsoft Store"/>
-              </a>
+              <a class="btn primary big" href="https://apps.microsoft.com/detail/9plgt1w3vbj1" target="_blank" rel="noopener noreferrer">Get it from Microsoft Store</a>
+              <a class="btn big" href="#features">See the features</a>
             </div>
-
-            <div class="mini" aria-label="Highlights">
-              <span><span class="check"></span> Free & no account required</span>
-              <span><span class="check"></span> Local processing, zero data collection</span>
-              <span><span class="check"></span> Real-time monitoring & historical tracking</span>
-            </div>
+            <p class="fine">
+              <span class="original-price">$1.99</span> <b class="free-price">Free</b> for a limited time. No account needed. Windows 10 (version 1809 or later) and Windows 11, 64-bit.
+            </p>
           </div>
-
-          <aside class="heroCard reveal" aria-label="Pricing">
-            <div class="heroCardInner">
-              <div>
-                <p class="cardTitle">Pricing</p>
-                <p class="cardSub">Get PacketDesk today</p>
-              </div>
-
-              <div class="statGrid" aria-label="Pricing">
-                <div class="stat" style="grid-column:1/-1;">
-                  <div class="k">Current offer</div>
-                  <div class="price-badge">
-                    <span class="original-price">$1.99</span>
-                    <span class="free-price">FREE</span>
-                  </div>
-                  <div class="s" style="margin-top:8px">Limited time availability</div>
-                </div>
-              </div>
-
-              <div class="divider"></div>
-
-              <ul class="list" aria-label="What's included">
-                <li><span class="bullet"><i></i></span><span><b>Ping monitoring</b> for hostnames and IP addresses</span></li>
-                <li><span class="bullet"><i></i></span><span><b>Traceroute analysis</b> with per-hop monitoring</span></li>
-                <li><span class="bullet"><i></i></span><span><b>Latency tracking</b> with min/max/avg stats</span></li>
-                <li><span class="bullet"><i></i></span><span><b>Visual charts</b> for spotting problems</span></li>
-              </ul>
-
-              <div class="heroActions" style="margin-top:auto">
-                <a class="btn primary" href="PacketDesk.exe" download="PacketDesk.exe">Download Now</a>
-              </div>
-            </div>
-          </aside>
         </div>
+        <figure class="shot">
+          <img src="Screenshot%202026-06-16%20154605.png" width="2734" height="1728" alt="PacketDesk monitoring 8.8.8.8: a table of 10 hops with latency, jitter and loss, a chart of latency per hop, and a timeline of the final target">
+          <figcaption>Monitoring 8.8.8.8 across 10 hops. The table, the per-hop chart, and the timeline update after every set of pings.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- FEATURES -->
+    <!-- ROUTE MONITORING -->
     <section class="section tight" id="features">
       <div class="container">
-        <div class="heading reveal">
-          <div>
-            <h2>Capabilities</h2>
-            <p>Everything you need to diagnose and troubleshoot network issues</p>
-          </div>
+        <div class="pdHead">
+          <h2>Route and latency monitoring</h2>
+          <p>Type a hostname, IP address, or pasted web address and press Go. PacketDesk traces the route, then keeps pinging every hop until you stop it.</p>
         </div>
-
         <div class="grid3">
-          <article class="tile reveal">
-            <h3>Ping Monitoring</h3>
-            <p>Continuously monitor latency to any hostname or IP address. Track response times, jitter, and packet loss over hours or days to identify patterns and intermittent issues.</p>
-            <div class="tagRow">
-              <span class="tag">Real-time</span>
-              <span class="tag">Continuous</span>
-              <span class="tag">Configurable</span>
-            </div>
+          <article class="tile">
+            <h3>Stats for every hop</h3>
+            <p>Each router on the route gets its own row with current, average, minimum, and maximum latency, jitter, packet loss, and pings sent and received.</p>
           </article>
-
-          <article class="tile reveal">
-            <h3>Traceroute & Route Monitoring</h3>
-            <p>Run an initial traceroute, then track each hop along the route over time. Monitor individual routers and network segments to identify which link is causing problems.</p>
-            <div class="tagRow">
-              <span class="tag">Per-hop tracking</span>
-              <span class="tag">Historical</span>
-              <span class="tag">Configurable refresh</span>
-            </div>
+          <article class="tile">
+            <h3>Latency chart by hop</h3>
+            <p>One line per hop shows its range, average, and latest reading. Green, amber, and red bands mark where latency passes 200 and 700 ms.</p>
           </article>
-
-          <article class="tile reveal">
-            <h3>Clear Charts & Tables</h3>
-            <p>Results displayed in easy-to-read tables and visual charts. Quickly spot latency spikes, packet loss, unstable hops, and changing network conditions at a glance.</p>
-            <div class="tagRow">
-              <span class="tag">Charts</span>
-              <span class="tag">Tables</span>
-              <span class="tag">Visual analysis</span>
-            </div>
+          <article class="tile">
+            <h3>Timeline of the destination</h3>
+            <p>Follow each reading and the running average for the final target. Lost packets show as red bars, so brief dropouts are easy to spot.</p>
+          </article>
+          <article class="tile">
+            <h3>Several targets at once</h3>
+            <p>Open a tab for each target and monitor them at the same time. The Overview tab lists every target with its status, average latency, and loss.</p>
+          </article>
+          <article class="tile">
+            <h3>Your pace</h3>
+            <p>Ping every 1 to 60 seconds. Repeat the traceroute after every 5, 10, 25, 50, or 100 sets to catch route changes, or turn retracing off.</p>
+          </article>
+          <article class="tile">
+            <h3>Names and recent targets</h3>
+            <p>Reverse DNS can show the hostname behind each hop. The target box offers common public servers and remembers the last 15 targets you used.</p>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div style="height:16px"></div>
+    <!-- TOOLS -->
+    <section class="section tight" id="tools">
+      <div class="container">
+        <div class="pdHead">
+          <h2>13 built-in network tools</h2>
+          <p>Pick a tool on the Tools tab, fill in what it needs, and press Go. Results come back as readable text and tables.</p>
+        </div>
 
+        <div class="toolGroups">
+          <section class="panel">
+            <h3>Domains and DNS</h3>
+            <dl class="tools">
+              <dt>DNS Lookup</dt>
+              <dd>Query A, AAAA, CNAME, MX, TXT, NS, SOA, and PTR records, then filter and sort the answers.</dd>
+              <dt>DNS Propagation</dt>
+              <dd>Compare the answer from your own DNS with Google, Cloudflare, Quad9, and OpenDNS, and see which ones differ.</dd>
+              <dt>WHOIS Lookup</dt>
+              <dd>See a domain's registrar, creation and expiration dates, name servers, and status.</dd>
+            </dl>
+          </section>
+
+          <section class="panel">
+            <h3>Servers and websites</h3>
+            <dl class="tools">
+              <dt>Port Check</dt>
+              <dd>Find out whether a TCP port is open and how long it takes to connect. Includes presets for 18 common services.</dd>
+              <dt>HTTP Check</dt>
+              <dd>Get the status code, response time, redirect chain, and server header, plus the certificate's expiry date.</dd>
+              <dt>TLS Inspector</dt>
+              <dd>Read a certificate's subject, issuer, dates, and covered names, with the TLS version and cipher. If the certificate fails validation, it explains why.</dd>
+            </dl>
+          </section>
+
+          <section class="panel">
+            <h3>Your PC and local network</h3>
+            <dl class="tools">
+              <dt>Local Network Info</dt>
+              <dd>Hostname, local and public IP addresses, adapter settings, and routing table in one report.</dd>
+              <dt>ARP Table Viewer</dt>
+              <dd>List the devices your PC has recently seen, with IP and MAC addresses. Filter by interface or type.</dd>
+              <dt>Route Table Viewer</dt>
+              <dd>Browse Windows routes. Filter by interface or gateway, and sort by destination or metric.</dd>
+              <dt>Active Connections</dt>
+              <dd>See which program owns each connection. Filter by state, port, or process.</dd>
+              <dt>Bandwidth Monitor</dt>
+              <dd>Watch live send and receive rates, packets, errors, and link speed for each adapter.</dd>
+            </dl>
+          </section>
+
+          <section class="panel">
+            <h3>Planning and tuning</h3>
+            <dl class="tools">
+              <dt>Subnet Calculator</dt>
+              <dd>Turn an IPv4 address with a CIDR prefix or subnet mask into its network, broadcast, usable range, wildcard mask, and binary view.</dd>
+              <dt>MTU / Fragmentation Test</dt>
+              <dd>Find the largest packet that reaches a target without fragmenting. Useful when a VPN or PPPoE link misbehaves.</dd>
+            </dl>
+          </section>
+        </div>
+
+        <figure class="shot">
+          <img src="packetdesk-tools.png" width="3116" height="1280" loading="lazy" alt="The PacketDesk Tools tab showing Subnet Calculator results for 192.168.1.25/24">
+          <figcaption>The Subnet Calculator on the Tools tab.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RECORDS + PRIVACY -->
+    <section class="section tight" id="privacy">
+      <div class="container">
         <div class="grid2">
-          <article class="tile reveal">
-            <h3>Comprehensive Diagnostics</h3>
-            <p>Monitor latency with minimum, maximum, and average response times. Track jitter and packet loss. Adjust ping interval and traceroute refresh frequency to suit your needs.</p>
-            <div class="tagRow">
-              <span class="tag">Min/max/avg latency</span>
-              <span class="tag">Jitter</span>
-              <span class="tag">Packet loss</span>
-            </div>
-          </article>
-
-          <article class="tile reveal">
-            <h3>Privacy & Security</h3>
-            <p>PacketDesk processes all diagnostics locally on your device. Network tests run only against destinations you choose. No data collection, storage, or sharing—ever.</p>
-            <div class="tagRow">
-              <span class="tag">Local processing</span>
-              <span class="tag">No account</span>
-              <span class="tag">Zero telemetry</span>
-            </div>
-          </article>
+          <section class="panel">
+            <h3>Keep a record</h3>
+            <p>Every monitoring run is saved to a CSV file on your PC, with a timestamped row for each hop. Open it in a spreadsheet, or send it to your internet provider when a problem comes and goes.</p>
+            <p>Tool results can be copied to the clipboard or saved as an HTML file.</p>
+          </section>
+          <section class="panel">
+            <h3>Private by design</h3>
+            <p>PacketDesk has no account and no telemetry, and Dispatch Dataworks collects nothing from it. Logs and recent targets stay on your PC.</p>
+            <p>Tests contact the targets you choose. A few tools also use public services to do their job: DNS resolvers, WHOIS servers, and an IP lookup service that finds your public address.</p>
+          </section>
         </div>
       </div>
     </section>
 
-    <!-- USE CASES -->
-    <section class="section" id="usecases">
+    <!-- USES -->
+    <section class="section tight" id="usecases">
       <div class="container">
-        <div class="heading reveal">
-          <div>
-            <h2>Use Cases</h2>
-            <p>PacketDesk is useful for troubleshooting a wide range of network issues</p>
-          </div>
+        <div class="pdHead">
+          <h2>What it helps with</h2>
         </div>
-
         <div class="grid3">
-          <div class="tile reveal">
-            <h3>Home Networks</h3>
-            <p>Diagnose WiFi and broadband issues. Track latency during gaming, streaming, or video calls to find what's causing slowdowns.</p>
-          </div>
-
-          <div class="tile reveal">
-            <h3>Business Networks</h3>
-            <p>Monitor internal and external connectivity. Troubleshoot inter-office latency. Track VPN performance and identify unstable routes.</p>
-          </div>
-
-          <div class="tile reveal">
-            <h3>VPN Connections</h3>
-            <p>Monitor VPN tunnel performance. Identify whether latency or packet loss is occurring on your local network, the VPN, or the destination.</p>
-          </div>
-
-          <div class="tile reveal">
-            <h3>Remote Services</h3>
-            <p>Track real-world performance to cloud services, remote servers, and SaaS applications. Correlate performance with user experience reports.</p>
-          </div>
-
-          <div class="tile reveal">
-            <h3>Internet Connectivity</h3>
-            <p>Diagnose ISP performance issues. Monitor your external internet connection and track uptime and quality over time.</p>
-          </div>
-
-          <div class="tile reveal">
-            <h3>Intermittent Issues</h3>
-            <p>Capture historical data showing when and how network conditions change. Build a timeline of problems to share with ISPs or infrastructure teams.</p>
-          </div>
+          <article class="tile">
+            <h3>Slow or unstable internet</h3>
+            <p>Check whether the trouble starts at your router, at your provider, or further out.</p>
+          </article>
+          <article class="tile">
+            <h3>VPNs and remote offices</h3>
+            <p>Watch latency through the tunnel, test the MTU, and check that the right ports answer.</p>
+          </article>
+          <article class="tile">
+            <h3>Websites and servers</h3>
+            <p>Confirm DNS changes, inspect certificates, and see how a site responds from your desk.</p>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <!-- SCREENSHOT -->
-    <section class="section tight" id="screenshot">
-      <div class="container">
-        <div class="heading reveal">
-          <div>
-            <h2>In Action</h2>
-            <p>See PacketDesk's clean interface and real-time monitoring capabilities</p>
-          </div>
-        </div>
-
-        <div class="screenshotBox reveal">
-          <img src="Screenshot 2026-06-16 154605.png" alt="PacketDesk interface showing network monitoring dashboard">
-        </div>
+        <p class="note"><b>Reading the results:</b> some routers ignore or delay pings. Loss at one hop usually matters only if it continues through the hops after it or reaches the destination.</p>
       </div>
     </section>
 
     <!-- DOWNLOAD -->
-    <section class="section">
+    <section class="section tight" id="download">
       <div class="container">
-        <div class="panel reveal">
-          <h3>Ready to diagnose your network?</h3>
-          <p>Download PacketDesk for free today. No installation required, no account setup, and your diagnostics stay on your device.</p>
-          
-          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:20px">
-            <a class="btn primary" href="PacketDesk.exe" download="PacketDesk.exe">Download for Windows</a>
-            <a href="https://apps.microsoft.com/detail/9plgt1w3vbj1?referrer=appbadge&mode=full" target="_blank" rel="noopener noreferrer">
-              <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="180" alt="Get from Microsoft Store"/>
-            </a>
-            <a class="btn ghost" href="index.html#products">Back to products</a>
+        <div class="panel pdCta">
+          <h2>Get PacketDesk for Windows</h2>
+          <p>Free in the Microsoft Store. It runs without administrator rights.</p>
+          <div class="heroActions">
+            <a class="btn primary big" href="https://apps.microsoft.com/detail/9plgt1w3vbj1" target="_blank" rel="noopener noreferrer">Get it from Microsoft Store</a>
+            <a class="btn big" href="PacketDesk.exe" download="PacketDesk.exe">Download the portable version (.exe, 63 MB)</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INFO FOOTER -->
-    <section class="section tight">
-      <div class="container">
-        <div style="margin-top:20px; padding:16px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08)" class="reveal">
-          <p style="margin:0; font-size:13px; color:var(--muted)">
-            <b>Privacy statement:</b> PacketDesk does not collect, store, sell, or share personal data. Network diagnostics are performed locally on your device and only against destinations you choose to test.
-          </p>
         </div>
       </div>
     </section>
@@ -769,38 +768,15 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-          integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-          crossorigin="anonymous"></script>
-
   <script>
-    (function(){
-      // Year
-      $("#year").text(new Date().getFullYear());
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-      // Mobile menu
-      const $hamburger = $("#hamburger");
-      const $mobilemenu = $("#mobilemenu");
-      $hamburger.on("click", function(){
-        const open = $hamburger.hasClass("is-open");
-        $hamburger.toggleClass("is-open", !open);
-        $hamburger.attr("aria-expanded", String(!open));
-        $mobilemenu.toggleClass("show", !open);
-      });
-
-      // Reveal on scroll (lightweight)
-      const $reveal = $(".reveal");
-      function onScroll(){
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        $reveal.each(function(){
-          const r = this.getBoundingClientRect();
-          if(r.top < vh - 80) this.classList.add("in");
-        });
-      }
-      window.addEventListener("scroll", onScroll, { passive:true });
-      onScroll();
-
-    })();
+    const hamburger = document.getElementById("hamburger");
+    hamburger.addEventListener("click", function(){
+      const open = hamburger.classList.toggle("is-open");
+      hamburger.setAttribute("aria-expanded", String(open));
+      document.getElementById("mobilemenu").classList.toggle("show", open);
+    });
   </script>
 </body>
 </html>
